@@ -324,6 +324,7 @@ export async function initDb() {
       )
     `);
 
+    await query(`
       CREATE TABLE IF NOT EXISTS carts (
         id INT AUTO_INCREMENT PRIMARY KEY,
         user_id INT NOT NULL UNIQUE,
