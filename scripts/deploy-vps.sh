@@ -18,6 +18,8 @@ cd "$stage/app"
 git checkout --quiet --detach "$sha"
 cp "$live/.env" .env
 chmod 600 .env
+export npm_config_cache="$HOME/.npm-cache"
+export PUPPETEER_CACHE_DIR="$HOME/.cache/puppeteer"
 # The repository tracks generated output. Build into a clean directory.
 mv dist "$stage/previous-repo-dist"
 npm ci
