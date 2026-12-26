@@ -28,10 +28,11 @@ test -s dist/index.html
 
 backup="$HOME/evercraft-deploy-backups/$(date -u +%Y%m%dT%H%M%SZ)-$sha"
 mkdir -p "$backup"
-rsync -a "$live/dist/" "$backup/"
-if ! rsync -a --delete dist/ "$live/dist/"; then
+sync_options=(-rt --no-perms --exclude=/.user.ini --exclude=/.well-known/)
+rsync "${sync_options[@]}" "$live/dist/" "$backup/"
+if ! rsync "${sync_options[@]}" --delete dist/ "$live/dist/"; then
   echo "Deployment failed; restoring frontend backup" >&2
-  rsync -a --delete "$backup/" "$live/dist/"
+  rsync "${sync_options[@]}" --delete "$backup/" "$live/dist/"
   exit 1
 fi
 echo "Frontend deployed at $sha. Backup: $backup"
